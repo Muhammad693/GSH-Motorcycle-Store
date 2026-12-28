@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2') format('woff2');
+}
+
+@theme {
+  --color-coal: #101114;
+  --color-slate: #1b1d20;
+  --color-line: #303338;
+  --color-race: #f36b21;
+  --color-ash: #b8b8b8;
+  --color-mist: #f3f3f2;
+  --color-rule: #dcdcda;
+  --color-stone: #5c5f64;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { background: var(--color-coal); color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-coal); color: #fff; font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  button, summary, select, label[for] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-race); outline-offset: 3px; }
+  h1, h2, h3, p { text-wrap: pretty; }
+  img { max-width: 100%; }
+  input[type='search']::-webkit-search-cancel-button { display: none; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+
+  /* Display face: Archivo, wide and oblique, like tank decals */
+  .display { font-weight: 800; font-style: italic; font-stretch: 118%; line-height: 0.98; letter-spacing: -0.018em; text-transform: uppercase; text-wrap: balance; }
+  .d-hero { font-size: clamp(1.6rem, 8.6vw, 4.6rem); }
+  @media (min-width: 64rem) { .d-hero { font-size: clamp(3.3rem, 5.5vw, 5.4rem); } }
+  .d-page { font-size: clamp(2.2rem, 5.6vw, 4.6rem); }
+  .d-section { font-size: clamp(1.6rem, 3.3vw, 2.65rem); }
+  .d-card { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+
+  /* Buttons lean at the same angle as the logo */
+  .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.1rem; padding: 0.7rem 1.7rem; font-weight: 700; font-stretch: 108%; line-height: 1.15; color: var(--color-coal); text-align: center; }
+  .btn::before, .btn::after { content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-12deg); border-radius: 2px; }
+  .btn::before { background: var(--color-race); }
+  .btn::after { background: #fff; clip-path: inset(0 100% 0 0); transition: clip-path 0.42s cubic-bezier(0.2, 0.7, 0.1, 1); }
+  .btn:active { transform: translateY(1px); }
+  .btn-line { color: #fff; }
+  .btn-line::before { background: transparent; border: 1.5px solid currentColor; }
+  .btn-line::after { background: var(--color-race); }
+  .btn-dark { color: #fff; }
+  .btn-dark::before { background: var(--color-coal); }
+  .btn-dark::after { background: var(--color-race); }
+  @media (hover: hover) {
+    .btn:hover::after { clip-path: inset(0); }
+    .btn-line:hover, .btn-dark:hover { color: var(--color-coal); }
+  }
+  .btn[disabled] { opacity: 0.45; pointer-events: none; }
+
+  .link { position: relative; font-weight: 700; padding-block: 0.35rem; background: linear-gradient(var(--color-race), var(--color-race)) 0 100% / 100% 2px no-repeat; transition: background-size 0.35s; }
+  @media (hover: hover) { .link:hover { background-size: 35% 2px; } }
+
+  .iconbtn { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; transition: color 0.2s; }
+  @media (hover: hover) { .iconbtn:hover { color: var(--color-race); } }
+
+  .chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--color-rule); border-radius: 2px; font-size: 0.94rem; font-weight: 600; background: #fff; white-space: nowrap; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .chip:hover { border-color: var(--color-coal); }
+  .chip[aria-pressed='true'] { background: var(--color-coal); border-color: var(--color-coal); color: #fff; }
+
+  .field { min-height: 2.75rem; border: 1px solid var(--color-rule); border-radius: 2px; background: #fff; color: var(--color-coal); padding: 0.4rem 0.8rem; font-size: 1rem; }
+
+  .rail { display: flex; gap: clamp(0.75rem, 1.6vw, 1.25rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { scroll-snap-align: start; flex: none; min-width: 0; }
+
+  .shade-l { background: linear-gradient(90deg, rgb(16 17 20 / 0.88) 0%, rgb(16 17 20 / 0.55) 42%, transparent 72%); }
+  .shade-b { background: linear-gradient(0deg, var(--color-coal) 25%, rgb(16 17 20 / 0.72) 46%, transparent 68%); }
+
+  /* Centre-line road marking, used once per page at most */
+  .lane { height: 5px; background: repeating-linear-gradient(90deg, var(--color-race) 0 46px, transparent 46px 78px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .navlink { position: relative; white-space: nowrap; transition: color 0.25s; }
+  .navlink::after { content: ''; position: absolute; left: 0; right: 0; bottom: 1.15rem; height: 3px; background: var(--color-race); transform: skewX(-30deg) scaleX(0); transform-origin: 0 50%; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
+  .navlink:hover::after, .navlink[data-active]::after, .navlink[aria-expanded='true']::after { transform: skewX(-30deg) scaleX(1); }
+}
